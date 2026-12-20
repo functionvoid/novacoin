@@ -29,6 +29,9 @@ VOLUME /novacoin
 
 WORKDIR /novacoin
 
+RUN chown -R 1000:1000 /novacoin
+USER 1000
+
 ENTRYPOINT qmake USE_O3=1 USE_ASM=1 RELEASE=1 && \
  make && \
  cd src && \
